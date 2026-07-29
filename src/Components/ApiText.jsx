@@ -38,17 +38,23 @@ export default function ApiTest() {
       ? data.main_sentences.map((sentence, index) => `${index + 1}. ${sentence}`).join("\n\n")
       : data.main_sentences || "내용이 없습니다.";
 
-    const summary = data.summary || "내용이 없습니다.";
+    const summary = data.summary.replaceAll("\n", "\n\n") || "내용이 없습니다.";
 
     const questions = Array.isArray(data.questions)
       ? data.questions.map((question, index) => `${index + 1}. ${question}`).join("\n\n")
       : data.questions || "내용이 없습니다.";
 
     return `
-## 요약
+# 요약
+
 ${summary}
+
+## 핵심 정리
+
 ${mainSentences}
+
 ## 질문
+
 ${questions}`.trim();
   }
 
