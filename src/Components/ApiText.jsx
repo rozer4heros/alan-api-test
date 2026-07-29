@@ -45,13 +45,11 @@ export default function ApiTest() {
       : data.questions || "내용이 없습니다.";
 
     return `
-      ## 요약
-      ${summary}
-      ## 메인 문장
-      ${mainSentences}
-      ## 질문
-      ${questions}
-      `.trim();
+## 요약
+${summary}
+${mainSentences}
+## 질문
+${questions}`.trim();
   }
 
   async function getAnswer(e) {
